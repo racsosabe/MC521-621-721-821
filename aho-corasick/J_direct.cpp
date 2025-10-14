@@ -34,8 +34,8 @@ int go[E][SUML];
 bool contains[SUML];
 
 Matrix fast_expo(Matrix a, int b) {
-    Matrix r(nodes + 2);
-    for(int i = 0; i < nodes + 2; i++) r.M[i][i] = 1;
+    Matrix r(nodes + 1);
+    for(int i = 0; i < nodes + 1; i++) r.M[i][i] = 1;
     while(b) {
         if(b & 1) r = r * a;
         a = a * a;
@@ -97,11 +97,11 @@ int main() {
             insert(s);
         }
         BFS();
-        Matrix a(nodes + 2);
+        Matrix a(nodes + 1);
         for(int i = 0; i < nodes; i++) {
             if(contains[i]) {
-                a.M[i][nodes] = 26;
-                a.M[i][nodes + 1] = 1;
+                a.M[i][i] = 26;
+                a.M[i][nodes] = 1;
             }
             else {
                 for(int c = 0; c < E; c++) {
@@ -109,11 +109,9 @@ int main() {
                 }
             }
         }
-        a.M[nodes][nodes] = 26;
-        a.M[nodes][nodes + 1] = 1;
-        a.M[nodes + 1][nodes + 1] = 1;
+        a.M[nodes][nodes] = 1;
         Matrix r = fast_expo(a, L);
-        unsigned long long res = r.M[0][nodes] + r.M[0][nodes + 1];
+        unsigned long long res = r.M[0][nodes];
         for(int i = 0; i < nodes; i++) {
             if(not contains[i]) continue;
             res += r.M[0][i];
